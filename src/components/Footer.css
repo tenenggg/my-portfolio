@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Footer.css — Figma Wave Footer (405:163 & Mobile 304:75)
+   ========================================================================== */
+
+.footer {
+  position: relative;
+  margin-top: 2rem;
+  overflow: hidden;
+  background-color: var(--clr-bg);
+}
+
+.footer__wave {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 110px;
+  object-fit: cover;
+  object-position: top center;
+  pointer-events: none;
+  margin-bottom: -18%;
+}
+
+.footer__body {
+  position: relative;
+  z-index: 1;
+  background-color: var(--clr-navy);
+  padding: 2rem 0 2.25rem;
+}
+
+.footer__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding-left: clamp(var(--container-px), 10vw, 13.125rem);
+  padding-right: clamp(var(--container-px), 10vw, 13.125rem);
+}
+
+.footer__socials {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.footer__heading {
+  font-size: var(--text-section-title);
+  font-weight: 500;
+  color: var(--clr-text-on-dark);
+}
+
+.footer__icons {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.footer__icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.footer__icon-link:hover {
+  transform: translateY(-3px);
+  opacity: 0.85;
+}
+
+.footer__github {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.footer__github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: var(--text-body-lg);
+  color: var(--clr-text-on-dark-soft);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.footer__github-link:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.footer__github-handle {
+  color: var(--clr-cyan);
+}
+
+.footer__thanks {
+  margin-top: 2.25rem;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 900px) {
+  .footer__content {
+    padding-left: var(--container-px);
+    padding-right: var(--container-px);
+  }
+}
+
+@media (max-width: 768px) {
+  .footer__wave {
+    margin-bottom: -10%;
+  }
+
+  .footer__body {
+    padding: 1.5rem 0 2rem;
+  }
+
+  .footer__content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  .footer__heading {
+    font-size: var(--text-body-lg);
+    font-weight: 400;
+  }
+
+  .footer__icons {
+    gap: 2.5rem;
+  }
+
+  .footer__github {
+    align-items: flex-start;
+  }
+}

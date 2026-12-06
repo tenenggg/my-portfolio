@@ -1,42 +1,49 @@
 /**
  * Navbar.jsx
  * ----------
- * Fixed navigation bar that:
- *  - Smooth-scrolls to each section when a link is clicked
- *  - Highlights the link of the currently-visible section (via activeSection prop)
- *  - Collapses into an animated hamburger menu on small screens
- *  - Gains a backdrop-blur background once the user scrolls past the Hero
+ * Sticky light navigation bar matching Figma (702:327 / Mobile 703:90).
+ *  - Brand text: "Imam Yunos"
+ *  - Smooth-scrolls to sections via eased scroll helper
+ *  - Animated active indicator gliding between links (layoutId)
+ *  - Rotating gear icons on Projects hover/active
  */
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import gearBig from "../assets/figma/nav-gear-big.svg";
+import gearSmall from "../assets/figma/nav-gear-small.svg";
+import menuIcon from "../assets/figma/menu-icon.svg";
+import { scrollToSection } from "../utils/smoothScroll";
+import "./Navbar.css";
 
-// The nav links map a display label to a section ID (must match the id
-// attribute on each <section> element in the page).
 const NAV_LINKS = [
-  { label: "Home", id: "hero" },
   { label: "About", id: "about" },
-  { label: "Stack", id: "stack" },
-  { label: "Projects", id: "projects" },
-  { label: "Contact", id: "contact" },
+  { label: "Skills", id: "stack" },
+  { label: "Projects", id: "projects", hasGearIcon: true },
+  { label: "Contact me", id: "contact" },
 ];
 
 export default function Navbar({ activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  // Track whether user has scrolled past the hero so we can show the bg
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 60);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
-  // Smooth-scroll helper — uses the native scrollIntoView API
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-    setMenuOpen(false); // close mobile menu after click
+  const handleNavClick = (id) => {
+    scrollToSection(id);
+    setMenuOpen(false);
   };
 
   return (
@@ -44,43 +51,83 @@ export default function Navbar({ activeSection }) {
       className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}
       role="banner"
     >
-      <nav className="navbar__inner" aria-label="Main navigation">
-        {/* Logo / brand name */}
-        <button
-          className="navbar__logo"
-          onClick={() => scrollTo("hero")}
-          aria-label="Back to top"
-        >
-          IY<span className="navbar__logo-dot">.</span>
-        </button>
-
-        {/* Desktop links */}
-        <ul className="navbar__links" role="list">
-          {NAV_LINKS.map((link) => (
-            <li key={link.id}>
-              <button
-                className={`navbar__link ${activeSection === link.id ? "navbar__link--active" : ""}`}
-                onClick={() => scrollTo(link.id)}
-                aria-current={activeSection === link.id ? "page" : undefined}
-              >
-                {link.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-
-        {/* Hamburger button (visible only on mobile) */}
-        <button
+      <nav className="navbar__inner container" aria-label="Main navigation">
+        {/* Mobile hamburger (left side per Figma mobile frame 16:180) */}
+        <motion.button
+          type="button"
           className="navbar__hamburger"
           onClick={() => setMenuOpen((prev) => !prev)}
+          whileTap={{ scale: 0.92 }}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
         >
-          {/* Three bars that animate into an X */}
-          <span className={`bar ${menuOpen ? "bar--top-open" : ""}`} />
-          <span className={`bar ${menuOpen ? "bar--mid-open" : ""}`} />
-          <span className={`bar ${menuOpen ? "bar--bot-open" : ""}`} />
-        </button>
+          <img src={menuIcon} alt="" width="32" height="24" aria-hidden="true" />
+        </motion.button>
+
+        {/* Brand logo */}
+        <motion.button
+          type="button"
+          className="navbar__logo"
+          onClick={() => handleNavClick("hero")}
+          whileHover={{ y: -1 }}
+          whileTap={{ scale: 0.97 }}
+          aria-label="Imam Yunos — Back to top"
+        >
+          <span className="navbar__logo-mark" aria-hidden="true">
+            IY
+          </span>
+          <span className="navbar__logo-text">Imam Yunos</span>
+        </motion.button>
+
+        {/* Desktop links */}
+        <ul className="navbar__links" role="list">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.id;
+            const isHighlighted =
+              isActive || (activeSection === "hero" && link.id === "projects");
+            return (
+              <li key={link.id}>
+                <motion.button
+                  type="button"
+                  className={`navbar__link ${isHighlighted ? "navbar__link--active" : ""}`}
+                  onClick={() => handleNavClick(link.id)}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 24 }}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {link.hasGearIcon && (
+                    <span className="navbar__gears" aria-hidden="true">
+                      <img
+                        src={gearBig}
+                        alt=""
+                        width="16"
+                        height="15"
+                        className="navbar__gear-big"
+                      />
+                      <img
+                        src={gearSmall}
+                        alt=""
+                        width="11"
+                        height="11"
+                        className="navbar__gear-small"
+                      />
+                    </span>
+                  )}
+                  <span>{link.label}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="navbar-active-indicator"
+                      className="navbar__active-bar"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      aria-hidden="true"
+                    />
+                  )}
+                </motion.button>
+              </li>
+            );
+          })}
+        </ul>
       </nav>
 
       {/* Mobile dropdown menu */}
@@ -88,19 +135,29 @@ export default function Navbar({ activeSection }) {
         {menuOpen && (
           <motion.div
             className="navbar__mobile-menu"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             role="dialog"
-            aria-modal="true"
+            aria-label="Mobile navigation"
           >
-            <ul role="list">
+            <ul className="navbar__mobile-list" role="list">
+              <li>
+                <button
+                  type="button"
+                  className={`mobile-link ${activeSection === "hero" ? "mobile-link--active" : ""}`}
+                  onClick={() => handleNavClick("hero")}
+                >
+                  Home
+                </button>
+              </li>
               {NAV_LINKS.map((link) => (
                 <li key={link.id}>
                   <button
+                    type="button"
                     className={`mobile-link ${activeSection === link.id ? "mobile-link--active" : ""}`}
-                    onClick={() => scrollTo(link.id)}
+                    onClick={() => handleNavClick(link.id)}
                   >
                     {link.label}
                   </button>

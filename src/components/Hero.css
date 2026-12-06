@@ -1,0 +1,308 @@
+/* ==========================================================================
+   Hero.css — Figma Hero Section (405:14 & Mobile 16:275)
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 0 4.5rem;
+  background-color: var(--clr-bg);
+}
+
+.hero__bg {
+  position: absolute;
+  top: -360px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1600px;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.875rem;
+  max-width: 553px;
+}
+
+.hero__headline {
+  display: flex;
+  flex-direction: column;
+  color: var(--clr-navy);
+  font-weight: 600;
+  letter-spacing: 0.18px;
+  line-height: 1.176;
+}
+
+.hero__greeting {
+  font-size: var(--text-hero-kicker);
+}
+
+.hero__name {
+  font-size: var(--text-hero-tail);
+}
+
+.hero__tagline {
+  font-size: var(--text-body-lg);
+  font-weight: 400;
+  line-height: 1.576;
+  color: var(--clr-text-body);
+  text-align: justify;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero__btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--clr-navy);
+  border-radius: var(--radius-sm);
+  color: var(--clr-navy);
+  font-size: var(--text-body-lg);
+  font-weight: 400;
+  background-color: rgba(255, 255, 255, 0.55);
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.hero__btn-secondary:hover {
+  background-color: var(--clr-surface);
+  transform: translateY(-2px);
+}
+
+/* Portrait & decorative SVG cluster */
+.hero__visual {
+  position: relative;
+  width: 411px;
+  height: 495px;
+  flex-shrink: 0;
+}
+
+.hero__photo-frame {
+  position: absolute;
+  top: 53px;
+  left: 43px;
+  width: 344px;
+  height: 389px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--clr-surface);
+  box-shadow: var(--shadow-02dp);
+}
+
+.hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.hero__photo-frame:hover .hero__photo {
+  transform: scale(1.03);
+}
+
+@keyframes heroFloatY {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes heroFloatCube {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(6deg);
+  }
+}
+
+@keyframes heroFloatPlus {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(12deg);
+  }
+}
+
+.hero__zigzags {
+  position: absolute;
+  top: 34px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform: rotate(90deg);
+  transform-origin: top left;
+  margin-left: 38px;
+  pointer-events: none;
+  animation: heroFloatY 5.5s ease-in-out infinite;
+}
+
+.hero__zigzag {
+  width: 99px;
+  height: 12px;
+  max-width: none;
+}
+
+.hero__plus {
+  position: absolute;
+  top: 0;
+  left: 164px;
+  width: 26px;
+  height: 27px;
+  pointer-events: none;
+  animation: heroFloatPlus 6s ease-in-out 0.4s infinite;
+}
+
+.hero__cube {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 41px;
+  height: 41px;
+  pointer-events: none;
+  animation: heroFloatCube 6.5s ease-in-out 0.8s infinite;
+}
+
+.hero__circle {
+  position: absolute;
+  bottom: 17px;
+  left: 23px;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  animation: heroFloatY 5s ease-in-out 1.1s infinite;
+}
+
+.hero__dots {
+  position: absolute;
+  right: 3px;
+  bottom: 0;
+  width: 120px;
+  height: 76px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+  animation: heroFloatY 6.2s ease-in-out 0.6s infinite;
+}
+
+.hero__dots img {
+  width: 207px;
+  height: 15px;
+  max-width: none;
+}
+
+@media (max-width: 1024px) {
+  .hero__inner {
+    gap: 2rem;
+  }
+
+  .hero__visual {
+    transform: scale(0.86);
+    transform-origin: right center;
+    margin-left: -40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 2rem 0 3rem;
+  }
+
+  .hero__inner {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .hero__content {
+    max-width: 100%;
+    gap: 0.75rem;
+  }
+
+  .hero__actions {
+    margin-top: 0.5rem;
+  }
+
+  .hero__visual {
+    width: 290px;
+    height: 334px;
+    transform: none;
+    margin-left: 0;
+  }
+
+  .hero__photo-frame {
+    top: 34px;
+    left: 41px;
+    width: 204px;
+    height: 238px;
+  }
+
+  .hero__zigzags {
+    top: 22px;
+    margin-left: 22px;
+  }
+
+  .hero__zigzag {
+    width: 60px;
+    height: 7.3px;
+  }
+
+  .hero__plus {
+    left: 110px;
+    width: 19px;
+    height: 20px;
+  }
+
+  .hero__cube {
+    right: 12px;
+    width: 24px;
+    height: 25px;
+  }
+
+  .hero__circle {
+    left: 22px;
+    bottom: 42px;
+    width: 14px;
+    height: 13px;
+  }
+
+  .hero__dots {
+    right: 22px;
+    bottom: 18px;
+    width: 105px;
+    height: 60px;
+  }
+
+  .hero__dots img {
+    width: 124px;
+    height: 12px;
+  }
+}

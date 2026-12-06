@@ -1,50 +1,34 @@
 /**
  * Projects.jsx
  * ------------
- * Renders a horizontally-scrolling slider of project cards from
- * src/data/projects.js.
- *
- * To add a new project: just add one object to the projects array in
- * src/data/projects.js — this component needs NO changes, and the
- * slider will happily scroll through however many you add.
- *
- * Each card shows:
- *   - A thumbnail image (falls back to a gradient placeholder if image errors)
- *   - Title + description
- *   - Tag pills
- *   - Conditional buttons: Live Preview, YouTube Demo, GitHub
- *     (a button only renders if the corresponding link field is non-null)
- *
- * Every card is locked to the same width/height "skeleton" via CSS
- * (see .project__tags / .project__title / .project__description /
- * .project__links in index.css) so tag count, title length, and
- * description length never throw the row out of alignment.
+ * Projects section matching Figma (405:157 & Mobile 702:98).
+ * Renders a responsive CSS Grid of dark-navy (#262C4D) cards with #0D54BE
+ * borders from src/data/projects.js. Displays thumbnail, tech tags, title,
+ * full description, and clickable action links (Live Preview, Demo, GitHub).
  */
 
-import { useRef,  useEffect } from "react";
 import { motion } from "framer-motion";
-import {
-  FiExternalLink,
-  FiGithub,
-  FiYoutube,
-} from "react-icons/fi";
+import { FiExternalLink, FiGithub, FiYoutube } from "react-icons/fi";
 import { projects } from "../data/projects";
-
-// ─── Project Card ─────────────────────────────────────────────────────────────
+import gearsIcon from "../assets/figma/projects-gears.svg";
+import arrowRight from "../assets/figma/arrow-right.svg";
+import "./Projects.css";
 
 function ProjectCard({ project }) {
   const handleImgError = (e) => {
     e.currentTarget.style.display = "none";
-    e.currentTarget.nextSibling.style.display = "flex";
+    if (e.currentTarget.nextElementSibling) {
+      e.currentTarget.nextElementSibling.style.display = "flex";
+    }
   };
 
   return (
     <motion.article
       className="project__card"
-      initial={{ opacity: 0, y: 36 }}
+      initial={{ opacity: 0, y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       aria-label={project.title}
     >
       <div className="project__thumbnail">
@@ -61,19 +45,22 @@ function ProjectCard({ project }) {
       </div>
 
       <div className="project__body">
-        <div className="project__tags" role="list" aria-label="Technologies used">
-          {project.tags.map((tag) => (
-            <span key={tag} className="project__tag" role="listitem">
-              {tag}
-            </span>
-          ))}
-        </div>
-
         <h3 className="project__title">{project.title}</h3>
+
+        {project.tags?.length > 0 && (
+          <div className="project__tags" role="list" aria-label="Technologies used">
+            {project.tags.map((tag) => (
+              <span key={tag} className="project__tag" role="listitem">
+                {tag.trim()}
+              </span>
+            ))}
+          </div>
+        )}
+
         <p className="project__description">{project.description}</p>
 
         <div className="project__links">
-          {project.previewLink ? (
+          {project.previewLink && (
             <a
               href={project.previewLink}
               className="project__link-btn"
@@ -82,11 +69,19 @@ function ProjectCard({ project }) {
               aria-label={`Live preview of ${project.title}`}
             >
               <FiExternalLink aria-hidden="true" />
-              Live Preview
+              <span>Live Preview</span>
+              <img
+                src={arrowRight}
+                alt=""
+                width="16"
+                height="16"
+                className="project__link-arrow"
+                aria-hidden="true"
+              />
             </a>
-          ) : null}
+          )}
 
-          {project.videoLink ? (
+          {project.videoLink && (
             <a
               href={project.videoLink}
               className="project__link-btn project__link-btn--video"
@@ -95,11 +90,19 @@ function ProjectCard({ project }) {
               aria-label={`YouTube demo of ${project.title}`}
             >
               <FiYoutube aria-hidden="true" />
-              Demo
+              <span>Demo</span>
+              <img
+                src={arrowRight}
+                alt=""
+                width="16"
+                height="16"
+                className="project__link-arrow"
+                aria-hidden="true"
+              />
             </a>
-          ) : null}
+          )}
 
-          {project.githubLink ? (
+          {project.githubLink && (
             <a
               href={project.githubLink}
               className="project__link-btn project__link-btn--github"
@@ -108,52 +111,46 @@ function ProjectCard({ project }) {
               aria-label={`GitHub repository of ${project.title}`}
             >
               <FiGithub aria-hidden="true" />
-              GitHub
+              <span>GitHub</span>
+              <img
+                src={arrowRight}
+                alt=""
+                width="16"
+                height="16"
+                className="project__link-arrow"
+                aria-hidden="true"
+              />
             </a>
-          ) : null}
+          )}
         </div>
       </div>
     </motion.article>
   );
 }
 
-// ─── Main section ─────────────────────────────────────────────────────────────
-
 export default function Projects() {
-  const trackRef = useRef(null);
-
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
-
-    // Desktop only: forward vertical mouse wheel to the page
-    const handleWheel = (e) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        window.scrollBy({ top: e.deltaY, left: 0, behavior: "auto" });
-      }
-    };
-
-    el.addEventListener("wheel", handleWheel, { passive: false });
-    return () => el.removeEventListener("wheel", handleWheel);
-  }, []);
-
   return (
     <section id="projects" className="section projects" aria-label="Projects">
-      <div className="section__inner">
-        <div className="section__heading">
-          <p className="section__label">What I&apos;ve built</p>
-          <h2 className="section__title">Projects</h2>
-        </div>
-
-        <div className="projects__slider">
-
-          <div className="projects__track" ref={trackRef}>
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
+      <div className="container">
+        <header className="projects__header">
+          <div className="projects__title-row">
+            <img
+              src={gearsIcon}
+              alt=""
+              width="26"
+              height="24"
+              className="projects__gears"
+              aria-hidden="true"
+            />
+            <h2 className="projects__title">Projects</h2>
           </div>
+          <p className="projects__subtitle">A select number of projects</p>
+        </header>
 
+        <div className="projects__grid">
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
         </div>
       </div>
     </section>

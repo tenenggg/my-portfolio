@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Navbar.css — Figma Top Navigation Bar (702:327 & Mobile 703:90)
+   ========================================================================== */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--navbar-h);
+  background-color: var(--clr-nav-bg);
+  box-shadow: var(--shadow-01dp);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, backdrop-filter 0.25s ease;
+}
+
+.navbar--scrolled {
+  background-color: rgba(252, 252, 252, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-02dp);
+}
+
+.navbar__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.navbar__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--clr-navy);
+  letter-spacing: -0.02em;
+  transition: opacity var(--transition);
+}
+
+.navbar__logo:hover .navbar__logo-mark {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.navbar__logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background-color: var(--clr-navy);
+  color: var(--clr-text-on-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-bottom: 3px solid var(--clr-red);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.navbar__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-body-lg);
+  font-weight: 400;
+  color: var(--clr-text);
+  padding: 0.4rem 0;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--clr-red);
+}
+
+.navbar__active-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2.5px;
+  border-radius: 99px;
+  background-color: var(--clr-red);
+}
+
+.navbar__gears {
+  position: relative;
+  display: inline-block;
+  width: 24px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.navbar__gear-big {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  width: 15.5px;
+  height: 14.1px;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.navbar__gear-small {
+  position: absolute;
+  bottom: 1px;
+  right: 0;
+  width: 11.3px;
+  height: 10.3px;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.navbar__link:hover .navbar__gear-big {
+  transform: rotate(90deg);
+}
+
+.navbar__link:hover .navbar__gear-small {
+  transform: rotate(-120deg);
+}
+
+.navbar__hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  border-radius: var(--radius-sm);
+}
+
+.navbar__mobile-menu {
+  overflow: hidden;
+  background-color: var(--clr-surface);
+  box-shadow: var(--shadow-02dp);
+  border-top: 1px solid var(--clr-divider);
+  padding: 0.5rem var(--container-px) 1.25rem;
+}
+
+.navbar__mobile-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 0;
+  font-size: var(--text-body-lg);
+  font-weight: 400;
+  color: var(--clr-text);
+  border-bottom: 1px solid var(--clr-divider);
+  transition: color var(--transition), padding-left var(--transition);
+}
+
+.mobile-link:last-child {
+  border-bottom: none;
+}
+
+.mobile-link:hover,
+.mobile-link--active {
+  color: var(--clr-red);
+  font-weight: 500;
+  padding-left: 0.35rem;
+}
+
+@media (max-width: 900px) {
+  .navbar__links {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    background-color: var(--clr-surface);
+  }
+
+  .navbar__hamburger {
+    display: inline-flex;
+  }
+
+  .navbar__links {
+    display: none;
+  }
+}
