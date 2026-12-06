@@ -144,7 +144,7 @@ export default function Projects() {
             />
             <h2 className="projects__title">Projects</h2>
           </div>
-          <p className="projects__subtitle">A select number of projects</p>
+          <p className="projects__subtitle">My Projects</p>
         </header>
 
         <div className="projects__grid">

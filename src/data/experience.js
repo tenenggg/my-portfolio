@@ -18,8 +18,9 @@ export const experience = [
     role: "Protege IT Executive — Rangkaian Bekalan Sdn Bhd",
     date: "Apr 2026–Present",
     highlights: [
-      "Maintain, troubleshoot, and repair 100+ PCs, laptops, servers, UPS units, printers, monitors, and TVs across biweekly site visits — component-level repairs, CLI network diagnostics, Kaspersky-based security monitoring, and OS deployment via Ghost imaging.",
-      "Side project: building a Ticketing System proposal with React and Node.js.",
+      "Support IT operations across 150+ endpoints through recurring site visits, troubleshooting hardware and network issues and replacing components including RAM, power supplies, and storage.",
+      "Diagnose client-server connectivity issues using command-line tools and monitor endpoint security through Kaspersky.",
+      "Perform Ghost-based operating system deployment and data migration to standardize workstation configurations.",
     ],
   },
   {

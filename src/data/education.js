@@ -14,22 +14,22 @@
 export const education = [
   {
     id: "edu-degree",
-    title: "Bachelor of Computer Science (Hons.) Netcentric Computing",
+    title: "Bachelor of Computer Science (Hons.) Netcentric Computing - CGPA 3.11",
     institution: "University Technology MARA (UiTM) Jasin",
     date: "2022–2026",
   },
   {
     id: "edu-foundation",
     title: "Foundation in Engineering",
-    institution: "University Technology MARA (UiTM) Dengkil",
+    institution: "University Technology MARA (UiTM) Dengkil - CGPA 3.73",
     date: "2021–2022",
     details: [],
   },
   {
     id: "edu-spm",
-    title: "Sijil Pelajaran Malaysia (SPM)",
-    institution: "Maktab Rendah Sains MARA (MRSM) Baling",
-    date: "2016–2021",
+    title: "Sijil Pelajaran Malaysia (SPM) - 6 A's",
+    institution: "MARA Junior Science College (MRSM) Baling",
+    date: "2016–2020",
     details: [],
   },
 ];

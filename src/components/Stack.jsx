@@ -97,7 +97,7 @@ export default function Stack() {
         >
           <h2 className="section__title skills__title">Skills</h2>
           <p className="section__subtitle">
-            I have a vast experience in the following web and software technologies
+            My skills and tech stack in software development and IT.
           </p>
         </motion.header>
 
